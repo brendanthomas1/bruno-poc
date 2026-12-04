@@ -18,16 +18,6 @@ http:
   auth: inherit
 
 runtime:
-  assertions:
-    - expression: res.status
-      operator: eq
-      value: "200"
-    - expression: res.body.page
-      operator: eq
-      value: "1"
-    - expression: res.body.results
-      operator: length
-      value: "20"
   scripts:
     - type: after-response
       code: |-
@@ -52,12 +42,23 @@ runtime:
             expect(m.genre_ids).to.be.an("array");
           });
         });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.page
+      operator: eq
+      value: "1"
+    - expression: res.body.results
+      operator: length
+      value: "20"
 
 settings:
   encodeUrl: true
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 docs: |-
   # List popular movies (page 1)
